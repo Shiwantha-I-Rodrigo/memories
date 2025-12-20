@@ -13,6 +13,9 @@ CANVAS_HEIGHT = 1000
 CANVAS_WIDTH = 1600
 CANVAS2_WIDTH = 300
 
+current_index = 0
+gallery_index = 0
+
 image_extensions = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".tiff", ".webp"}
 image_paths = [
     str(p.resolve())
@@ -144,13 +147,58 @@ def set_path(orig_path):
     for p in Path(base_dir).iterdir()
     if p.is_file() and p.suffix.lower() in image_extensions
     ]
+    set_gallery()
     global current_index
-    current_index = 0
+    current_index = random.randrange(0, len(image_paths))
     show_image()
     update_buttons()
 
 
 # Buttons
+
+def set_gallery():
+    global gallery_index
+    if (index_exists(0)):
+        btn0["state"] = NORMAL
+    if (index_exists(1)):
+        btn1["state"] = NORMAL
+    if (index_exists(2)):
+        btn2["state"] = NORMAL
+    if (index_exists(3)):
+        btn3["state"] = NORMAL
+    if (index_exists(4)):
+        btn4["state"] = NORMAL
+    if (index_exists(5)):
+        btn5["state"] = NORMAL
+    if (index_exists(6)):
+        btn6["state"] = NORMAL
+    if (index_exists(7)):
+        btn7["state"] = NORMAL
+    if (index_exists(8)):
+        btn8["state"] = NORMAL
+    if (index_exists(9)):
+        btn9["state"] = NORMAL
+    if gallery_index == 0:
+        btn0["state"] = DISABLED
+    if gallery_index == 1:
+        btn1["state"] = DISABLED
+    if gallery_index == 2:
+        btn2["state"] = DISABLED
+    if gallery_index == 3:
+        btn3["state"] = DISABLED
+    if gallery_index == 4:
+        btn4["state"] = DISABLED
+    if gallery_index == 5:
+        btn5["state"] = DISABLED
+    if gallery_index == 6:
+        btn6["state"] = DISABLED
+    if gallery_index == 7:
+        btn7["state"] = DISABLED
+    if gallery_index == 8:
+        btn8["state"] = DISABLED
+    if gallery_index == 9:
+        btn9["state"] = DISABLED
+
 
 def index_exists(idx):
     return 0 <= idx < len(random_files)
@@ -159,6 +207,7 @@ if (index_exists(0)):
     img0 = resize_and_crop(random_files[0], (250, 85))
     photo0 = ImageTk.PhotoImage(img0)
     btn0 = Button(root, image=photo0, text="option", command=lambda: set_path(random_files[0]))
+    gallery_index = 0
     btn0.image = photo0
     btn0.grid(row=0, column=0)
 
@@ -166,6 +215,7 @@ if (index_exists(1)):
     img1 = resize_and_crop(random_files[1], (250, 85))
     photo1 = ImageTk.PhotoImage(img1)
     btn1 = Button(root, image=photo1, text="option", command=lambda: set_path(random_files[1]))
+    gallery_index = 1
     btn1.image = photo1
     btn1.grid(row=1, column=0)
 
@@ -173,6 +223,7 @@ if (index_exists(2)):
     img2 = resize_and_crop(random_files[2], (250, 85))
     photo2 = ImageTk.PhotoImage(img2)
     btn2 = Button(root, image=photo2, text="option", command=lambda: set_path(random_files[2]))
+    gallery_index = 2
     btn2.image = photo2
     btn2.grid(row=2, column=0)
 
@@ -180,6 +231,7 @@ if (index_exists(3)):
     img3 = resize_and_crop(random_files[3], (250, 85))
     photo3 = ImageTk.PhotoImage(img3)
     btn3 = Button(root, image=photo3, text="option", command=lambda: set_path(random_files[3]))
+    gallery_index = 3
     btn3.image = photo3
     btn3.grid(row=3, column=0)
 
@@ -187,6 +239,7 @@ if (index_exists(4)):
     img4 = resize_and_crop(random_files[4], (250, 85))
     photo4 = ImageTk.PhotoImage(img4)
     btn4 = Button(root, image=photo4, text="option", command=lambda: set_path(random_files[4]))
+    gallery_index = 4
     btn4.image = photo4
     btn4.grid(row=4, column=0)
 
@@ -194,6 +247,7 @@ if (index_exists(5)):
     img5 = resize_and_crop(random_files[5], (250, 85))
     photo5 = ImageTk.PhotoImage(img5)
     btn5 = Button(root, image=photo5, text="option", command=lambda: set_path(random_files[5]))
+    gallery_index = 5
     btn5.image = photo5
     btn5.grid(row=5, column=0)
 
@@ -201,6 +255,7 @@ if (index_exists(6)):
     img6 = resize_and_crop(random_files[6], (250, 85))
     photo6 = ImageTk.PhotoImage(img6)
     btn6 = Button(root, image=photo6, text="option", command=lambda: set_path(random_files[6]))
+    gallery_index = 6
     btn6.image = photo6
     btn6.grid(row=6, column=0)
 
@@ -208,6 +263,7 @@ if (index_exists(7)):
     img7 = resize_and_crop(random_files[7], (250, 85))
     photo7 = ImageTk.PhotoImage(img7)
     btn7 = Button(root, image=photo7, text="option", command=lambda: set_path(random_files[7]))
+    gallery_index = 7
     btn7.image = photo7
     btn7.grid(row=7, column=0)
 
@@ -215,6 +271,7 @@ if (index_exists(8)):
     img8 = resize_and_crop(random_files[8], (250, 85))
     photo8 = ImageTk.PhotoImage(img8)
     btn8 = Button(root, image=photo8, text="option", command=lambda: set_path(random_files[8]))
+    gallery_index = 8
     btn8.image = photo8
     btn8.grid(row=8, column=0)
 
@@ -222,14 +279,15 @@ if (index_exists(9)):
     img9 = resize_and_crop(random_files[9], (250, 85))
     photo9 = ImageTk.PhotoImage(img9)
     btn9 = Button(root, image=photo9, text="option", command=lambda: set_path(random_files[9]))
+    gallery_index = 9
     btn9.image = photo9
     btn9.grid(row=9, column=0)
 
-imgb = Image.open("logo.png")
+imgb = Image.open("src/back.png")
 imgb = imgb.resize((50, 50))
 photob = ImageTk.PhotoImage(imgb)
 
-imgf = Image.open("logo.png")
+imgf = Image.open("src/forward.png")
 imgf = imgf.resize((50, 50))
 photof = ImageTk.PhotoImage(imgf)
 
@@ -237,8 +295,6 @@ photof = ImageTk.PhotoImage(imgf)
 animation_after_id = None
 frame_index = 0
 
-
-current_index = 0
 
 def show_frame(img_info):
     """For animated GIFs: cycle through frames."""
@@ -298,6 +354,27 @@ def update_buttons():
     back_button["state"] = NORMAL if current_index > 0 else DISABLED
     forward_button["state"] = NORMAL if current_index < len(image_paths) - 1 else DISABLED
 
+def gallery_down():
+    global gallery_index
+    if gallery_index >= 9 or gallery_index >= len(random_files)-1:
+        gallery_index = 0
+        set_path(random_files[gallery_index])
+    else:
+        gallery_index += 1
+        set_path(random_files[gallery_index])
+
+def gallery_up():
+    global gallery_index
+    if gallery_index <= 0:
+        if len(random_files)-1 > 9:
+            gallery_index = 9
+            set_path(random_files[gallery_index])
+        else:
+            gallery_index = len(random_files)-1
+            set_path(random_files[gallery_index])
+    else:
+        gallery_index -= 1
+        set_path(random_files[gallery_index])
 
 # Buttons
 
@@ -307,6 +384,22 @@ forward_button = Button(root, image=photof, text="Forward >>", command=forward)
 forward_button.image = photof
 back_button.grid(row=5, column=1)
 forward_button.grid(row=5, column=15)
+
+def move(event):
+    if event.keysym == "Up":
+        gallery_up()
+    elif event.keysym == "Down":
+        gallery_down()
+    elif event.keysym == "Left":
+        back()
+    elif event.keysym == "Right":
+        forward()
+
+root.bind("<Up>", move)
+root.bind("<Down>", move)
+root.bind("<Left>", move)
+root.bind("<Right>", move)
+
 
 # Display first image
 show_image()
