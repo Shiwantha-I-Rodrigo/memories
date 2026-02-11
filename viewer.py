@@ -24,7 +24,7 @@ image_paths = [
 ]
 
 # Root directory
-root_dir = Path(".")
+root_dir = Path("./gallery")
 random_files = []
 
 # Iterate over all directories recursively
